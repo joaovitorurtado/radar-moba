@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONPATH: src
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
     steps:
       - name: Checkout
@@ -31,7 +34,5 @@ jobs:
       - name: Validate configuration
         run: python -m radar_moba.validate_config
 
-      - name: Collection placeholder
-        run: |
-          echo "Infraestrutura validada."
-          echo "Os conectores reais serão implementados na próxima etapa."
+      - name: Collect YouTube data
+        run: python -m radar_moba.collect
