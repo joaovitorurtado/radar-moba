@@ -65,6 +65,104 @@ CATEGORY_PRIORITY = [
     "esports",
 ]
 
+
+CATEGORIES = {
+    "peripheral": [
+        "gaming laptop", "gaming laptops",
+        "gaming mouse", "gaming mice",
+        "gaming keyboard", "gaming keyboards",
+        "headset review", "pc build", "hardware review",
+    ],
+
+    "community": [
+        "cover", "fan made", "fanmade", "cosplay",
+        "meme", "memes", "reaction", "community",
+        "music video", "song", "parody",
+        "funny moments", "most funny moments",
+        "momentos engraçados", "momentos mas divertidos",
+        "смешные моменты",
+        "dublagem", "fandublagem",
+        "história completa", "historia completa",
+        "lore", "characters i would want to see",
+        "personagens que eu gostaria",
+        "soundtrack", "composer",
+        "plagios", "plagios de sus juegos",
+        "what if", "wishlist",
+    ],
+
+    "news": [
+        "patch notes", "patch update", "new patch",
+        "game update", "dev update",
+        "update broke", "recent patch",
+        "announced", "announcement", "revealed",
+        "release date", "coming to",
+        "officially coming", "new champion",
+        "new hero", "new season",
+        "parche", "parche nuevo",
+        "cambios del parche",
+        "actualización", "actualizacion",
+        "nueva actualización", "nuevo parche",
+        "atualização", "atualizacao",
+        "mudanças do patch", "novo patch",
+        "обновление", "патч",
+    ],
+
+    "meta": [
+        "tier list", "build", "counter",
+        "best champions", "best heroes",
+        "win rate", "pick rate", "ban rate",
+        "meta", "strongest champion",
+        "strongest hero",
+    ],
+
+    "guides": [
+        "guide", "tutorial", "how to",
+        "tips", "beginner", "explained",
+        "learn", "strategy", "how to play",
+        "bloqueo mental", "mental block",
+        "cómo salir", "como salir",
+        "cómo jugar", "como jogar",
+        "como jogar", "dicas",
+        "обучение", "гайд",
+        "как запустить", "как играть",
+        "abilities", "what abilities",
+        "how to use",
+    ],
+
+    "gameplay": [
+        "gameplay", "highlight", "highlights",
+        "ranked", "solo queue", "soloq",
+        "match", "clutch", "montage",
+        "plays", "solo kill", "solo kills",
+        "kills", "game moment", "game moments",
+        "support gameplay", "road to master",
+        "triple kill", "quadra kill", "penta kill",
+        "mechanics", "fight", "teamfight",
+        "vs", "versus", "clips",
+        "gameplay clips", "moments",
+        "im loving", "estou amando",
+        "meu shiv", "ficou imortal",
+        "ela esperou", "se vingar",
+        "staying alive",
+    ],
+
+    "esports": [
+        "esports", "e sports",
+        "tournament", "championship",
+        "competitive", "worlds",
+        "dreamleague", "major",
+        "roster", "pro player",
+        "lcs", "lec", "lpl", "lck",
+        "world championship",
+        "group stage", "grand final",
+        "playoffs", "torneo", "torneio",
+        "campeonato", "cblol",
+        "lolesports", "pro team",
+        "t1", "keria", "peyz",
+    ],
+}
+
+
 LIVE_MARKERS = [
     "live", "stream", "livestream",
     "live stream", "ao vivo",
