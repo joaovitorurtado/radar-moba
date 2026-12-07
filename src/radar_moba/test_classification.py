@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 import json
@@ -60,6 +61,18 @@ def main():
     print("\nExemplos classificados:")
     for item in results[:20]:
         print(json.dumps(item, ensure_ascii=False))
+
+    print("\nVídeos que precisam de revisão:")
+
+    review_items = [
+        item for item in results
+        if item["relevance"] == "review"
+    ]
+
+    for item in review_items:
+        print(f"- {item['title']}")
+
+    print(f"\nTotal para revisão: {len(review_items)}")
 
 
 if __name__ == "__main__":
