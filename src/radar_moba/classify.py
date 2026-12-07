@@ -34,8 +34,10 @@ CATEGORIES = {
         "fan made", "cover", "cosplay",
     ],
     "peripheral": [
-        "gaming laptop", "gaming mouse", "gaming keyboard",
-        "headset review", "pc build", "hardware review",
+    "gaming laptop", "gaming laptops",
+    "gaming mouse", "gaming mice",
+    "gaming keyboard", "gaming keyboards",
+    "headset review", "pc build", "hardware review",
     ],
 }
 
