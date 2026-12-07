@@ -5,62 +5,138 @@ from datetime import datetime, timezone
 
 
 CATEGORIES = {
-    "gameplay": [
-        "gameplay", "highlight", "highlights", "ranked",
-        "solo queue", "soloq", "match", "clutch",
-        "montage", "funny moments", "plays",
-    ],
-    "esports": [
-        "esports", "tournament", "championship",
-        "competitive", "worlds", "major", "league",
-        "roster", "pro player", "team",
-    ],
-    "meta": [
-        "tier list", "build", "counter", "best champions",
-        "best heroes", "meta", "patch analysis",
-        "win rate", "pick rate",
-    ],
-    "guides": [
-        "guide", "tutorial", "how to", "tips",
-        "beginner", "explained", "learn", "strategy",
-    ],
-    "news": [
-        "patch notes", "update", "new patch",
-        "announced", "announcement", "revealed",
-        "release date", "dev update",
+    "peripheral": [
+        "gaming laptop", "gaming laptops",
+        "gaming mouse", "gaming mice",
+        "gaming keyboard", "gaming keyboards",
+        "headset review", "pc build", "hardware review",
     ],
     "community": [
-        "meme", "reaction", "funny", "community",
-        "fan made", "cover", "cosplay",
+        "cover", "fan made", "fanmade", "cosplay",
+        "meme", "reaction", "community",
+        "music video", "song", "parody",
     ],
-    "peripheral": [
-    "gaming laptop", "gaming laptops",
-    "gaming mouse", "gaming mice",
-    "gaming keyboard", "gaming keyboards",
-    "headset review", "pc build", "hardware review",
+    "news": [
+        "patch notes", "new patch", "game update",
+        "dev update", "announced", "announcement",
+        "revealed", "release date", "coming to",
+        "officially coming", "new champion",
+        "new hero", "new season",
+    ],
+    "meta": [
+        "tier list", "build", "counter",
+        "best champions", "best heroes",
+        "win rate", "pick rate", "ban rate",
+        "meta", "strongest champion",
+        "strongest hero",
+    ],
+    "guides": [
+        "guide", "tutorial", "how to",
+        "tips", "beginner", "explained",
+        "learn", "strategy", "how to play",
+    ],
+    "gameplay": [
+        "gameplay", "highlight", "highlights",
+        "ranked", "solo queue", "soloq",
+        "match", "clutch", "montage",
+        "funny moments", "plays", "solo kill",
+        "solo kills", "kills", "game moment",
+        "support gameplay", "road to master",
+    ],
+    "esports": [
+        "esports", "e sports",
+        "tournament", "championship",
+        "competitive", "worlds",
+        "dreamleague", "major",
+        "roster", "pro player",
+        "lcs", "lec", "lpl", "lck",
+        "world championship",
+        "group stage", "grand final",
+        "playoffs",
     ],
 }
 
+CATEGORY_PRIORITY = [
+    "community",
+    "news",
+    "meta",
+    "guides",
+    "gameplay",
+    "esports",
+]
+
+LIVE_MARKERS = [
+    "live", "stream", "livestream",
+    "live stream", "ao vivo",
+]
+
+SHORT_MARKERS = [
+    "#shorts", "shorts", "short video",
+]
+
 LANGUAGE_MARKERS = {
-    "pt": [" de ", " para ", " como ", " melhor ", " novo "],
-    "es": [" de ", " para ", " cómo ", " mejor ", " nuevo "],
-    "en": [" the ", " how to ", " best ", " new ", " gameplay "],
-    "de": [" der ", " die ", " das ", " wie ", " neues "],
+    "pt": [
+        "como", "melhor", "novo",
+        "jogando", "partida", "dicas",
+        "campeonato", "ao vivo",
+    ],
+    "es": [
+        "cómo", "mejor", "nuevo",
+        "jugando", "partida", "consejos",
+        "campeonato", "español", "día",
+    ],
+    "en": [
+        "the", "best", "new",
+        "gameplay", "how to", "guide",
+        "highlights", "ranked",
+    ],
+    "de": [
+        "deutsch", "neues", "beste",
+        "wie", "spiel", "spielen",
+    ],
 }
 
 
 def normalize(text: str) -> str:
     text = text.lower()
-    text = re.sub(r"[^a-záàâãéèêíïóôõöúçñü0-9\s]", " ", text)
+    text = re.sub(
+        r"[^a-záàâãéèêíïóôõöúçñüßа-яё가-힣0-9\s#]",
+        " ",
+        text,
+    )
     return f" {re.sub(r'\s+', ' ', text).strip()} "
 
 
 def detect_language(text: str) -> str:
-    normalized = normalize(text)
+    raw = text.lower()
+
+    if re.search(r"[\uac00-\ud7af]", raw):
+        return "ko"
+
+    if re.search(r"[\u0400-\u04ff]", raw):
+        return "ru"
+
+    normalized = normalize(raw)
+
+    if any(word in normalized for word in [
+        " español ", " cómo ", " jugando ",
+        " consejos ", " día ",
+    ]):
+        return "es"
+
+    if any(word in normalized for word in [
+        " português ", " brasileiro ",
+        " jogando ", " campeonato ",
+        " dicas ", " melhor ",
+    ]):
+        return "pt"
+
+    if " deutsch " in normalized:
+        return "de"
 
     scores = {
         language: sum(
-            marker in normalized
+            f" {marker} " in normalized
             for marker in markers
         )
         for language, markers in LANGUAGE_MARKERS.items()
@@ -72,6 +148,24 @@ def detect_language(text: str) -> str:
         return "unknown"
 
     return best_language
+
+
+def detect_format(text: str) -> str:
+    normalized = normalize(text)
+
+    if any(
+        f" {marker} " in normalized
+        for marker in LIVE_MARKERS
+    ):
+        return "live"
+
+    if any(
+        marker in normalized
+        for marker in SHORT_MARKERS
+    ):
+        return "short"
+
+    return "video"
 
 
 def classify_content(
@@ -86,28 +180,39 @@ def classify_content(
     )
 
     peripheral_score = sum(
-        term in text for term in CATEGORIES["peripheral"]
+        f" {term} " in text
+        for term in CATEGORIES["peripheral"]
     )
 
     scores = {
         category: sum(
-            term in text for term in terms
+            f" {term} " in text
+            for term in terms
         )
         for category, terms in CATEGORIES.items()
         if category != "peripheral"
     }
 
-    best_category = max(scores, key=scores.get)
+    best_category = max(
+        CATEGORY_PRIORITY,
+        key=lambda category: (
+            scores[category],
+            -CATEGORY_PRIORITY.index(category),
+        ),
+    )
+
     best_score = scores[best_category]
 
-    if peripheral_score > best_score:
+    if peripheral_score > 0 and peripheral_score >= best_score:
         relevance = "peripheral"
         category = "peripheral"
         confidence = 0.85
+
     elif best_score > 0:
         relevance = "core"
         category = best_category
-        confidence = min(0.95, 0.60 + best_score * 0.10)
+        confidence = min(0.95, 0.65 + best_score * 0.10)
+
     else:
         relevance = "review"
         category = "uncategorized"
@@ -117,6 +222,9 @@ def classify_content(
         "relevant": relevance == "core",
         "relevance": relevance,
         "category": category,
+        "format": detect_format(
+            f"{title} {description} {' '.join(tags)}"
+        ),
         "language": detect_language(
             f"{title} {description}"
         ),
