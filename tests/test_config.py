@@ -1,16 +1,17 @@
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from radar_moba.settings import load_games
+from radar_moba.validate_config import load_config
 
 
-def test_three_games_are_configured():
-    games = load_games()
-    assert {game["slug"] for game in games} == {
+def test_config_has_three_initial_games():
+    config = load_config()
+
+    assert {game["slug"] for game in config["games"]} == {
         "dota-2",
         "deadlock",
         "league-of-legends",
     }
+
+
+def test_collection_runs_every_12_hours():
+    config = load_config()
+
+    assert config["collection"]["frequency_hours"] == 12
