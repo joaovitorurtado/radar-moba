@@ -112,3 +112,61 @@ def test_preserves_existing_metadata():
     assert result["tags"] == ["Dota 2", "Gameplay"]
     assert result["thumbnail"] == "https://example.com/image.jpg"
     assert "editorial" in result
+
+
+def test_classifies_spanish_tournament():
+    result = classify_content(
+        title="RANK 1 YI de LAN en TORNEO Maestro Yi"
+    )
+    assert result["category"] == "esports"
+
+
+def test_classifies_spanish_patch_news():
+    result = classify_content(
+        title="Todos los Nuevos Cambios del Parche 26.24"
+    )
+    assert result["category"] == "news"
+
+
+def test_classifies_russian_guide():
+    result = classify_content(
+        title="обучение в дота 2"
+    )
+    assert result["category"] == "guides"
+
+
+def test_classifies_russian_funny_moments():
+    result = classify_content(
+        title="САМЫЕ СМЕШНЫЕ МОМЕНТЫ ПО DOTA 2"
+    )
+    assert result["category"] == "community"
+
+
+def test_classifies_gameplay_matchup():
+    result = classify_content(
+        title="Riven vs Renekton - League Of Legends #shorts"
+    )
+    assert result["category"] == "gameplay"
+    assert result["format"] == "short"
+
+
+def test_classifies_deadlock_patch():
+    result = classify_content(
+        title="Most recent deadlock patch update"
+    )
+    assert result["category"] == "news"
+
+
+def test_classifies_deadlock_dubbing():
+    result = classify_content(
+        title="Teaser de Dublagem do Bebop Deadlock"
+    )
+    assert result["category"] == "community"
+
+
+def test_classifies_esports_players():
+    result = classify_content(
+        title="Keria Peyz T1 League of Legends"
+    )
+    assert result["category"] == "esports"
+
