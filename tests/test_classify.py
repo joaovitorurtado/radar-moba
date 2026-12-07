@@ -170,3 +170,17 @@ def test_classifies_esports_players():
     )
     assert result["category"] == "esports"
 
+def test_tournament_title_takes_priority_over_guides():
+    result = classify_content(
+        title="RANK 1 YI de LAN en TORNEO",
+        description="Guide and tutorial for Master Yi",
+    )
+    assert result["category"] == "esports"
+
+
+def test_nasus_counter_is_meta():
+    result = classify_content(
+        title="IS THIS THE BEST NASUS COUNTER IN LEAGUE OF LEGENDS?"
+    )
+    assert result["category"] == "meta"
+
