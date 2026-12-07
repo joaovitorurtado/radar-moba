@@ -267,6 +267,7 @@ def detect_format(text: str) -> str:
     return "video"
 
 
+
 def classify_content(
     title: str,
     description: str = "",
@@ -274,6 +275,7 @@ def classify_content(
 ) -> dict:
     tags = tags or []
 
+    normalized_title = normalize(title)
     text = normalize(
         f"{title} {description} {' '.join(tags)}"
     )
@@ -291,6 +293,33 @@ def classify_content(
         for category, terms in CATEGORIES.items()
         if category != "peripheral"
     }
+
+    # Evidências fortes no título têm prioridade.
+    esports_title_markers = [
+        "tournament", "torneo", "torneio",
+        "championship", "campeonato",
+        "grand final", "playoffs",
+        "dreamleague", "worlds",
+        "cblol", "lolesports",
+    ]
+
+    if any(
+        f" {term} " in normalized_title
+        for term in esports_title_markers
+    ):
+        scores["esports"] += 3
+
+    # Evidências de meta no título.
+    meta_title_markers = [
+        "counter", "tier list", "win rate",
+        "pick rate", "ban rate",
+    ]
+
+    if any(
+        f" {term} " in normalized_title
+        for term in meta_title_markers
+    ):
+        scores["meta"] += 3
 
     best_category = max(
         CATEGORY_PRIORITY,
@@ -332,6 +361,7 @@ def classify_content(
             timezone.utc
         ).isoformat(),
     }
+
 
 
 def classify_item(item: dict) -> dict:
