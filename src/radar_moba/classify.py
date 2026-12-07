@@ -87,6 +87,7 @@ CATEGORIES = {
         "personagens que eu gostaria",
         "soundtrack", "composer",
         "plagios", "plagios de sus juegos",
+        "comedy", "couple",
         "what if", "wishlist",
     ],
 
