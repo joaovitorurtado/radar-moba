@@ -1,0 +1,38 @@
+{
+  "games": [
+    {
+      "slug": "dota-2",
+      "name": "Dota 2",
+      "enabled": true,
+      "search_terms": [
+        "Dota 2",
+        "Dota 2 patch",
+        "Dota 2 esports"
+      ]
+    },
+    {
+      "slug": "deadlock",
+      "name": "Deadlock",
+      "enabled": true,
+      "search_terms": [
+        "Deadlock game",
+        "Deadlock update",
+        "Deadlock gameplay"
+      ]
+    },
+    {
+      "slug": "league-of-legends",
+      "name": "League of Legends",
+      "enabled": true,
+      "search_terms": [
+        "League of Legends",
+        "LoL patch",
+        "LoL esports"
+      ]
+    }
+  ],
+  "collection": {
+    "frequency_hours": 12,
+    "timezone": "America/Sao_Paulo"
+  }
+}
