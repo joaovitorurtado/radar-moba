@@ -10,7 +10,9 @@ def load_config() -> dict:
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
 
-    if config.get("collection_interval_hours") != 12:
+    frequency = config.get("collection", {}).get("frequency_hours")
+
+    if frequency != 12:
         raise ValueError("A coleta deve estar configurada para 12 horas.")
 
     games = config.get("games", [])
@@ -18,10 +20,10 @@ def load_config() -> dict:
     if not games:
         raise ValueError("Nenhum jogo configurado.")
 
-    keys = [game.get("key") for game in games]
+    slugs = [game.get("slug") for game in games]
 
-    if len(keys) != len(set(keys)) or any(not key for key in keys):
-        raise ValueError("As chaves dos jogos devem existir e ser únicas.")
+    if len(slugs) != len(set(slugs)) or any(not slug for slug in slugs):
+        raise ValueError("Os slugs dos jogos devem existir e ser únicos.")
 
     return config
 
@@ -33,6 +35,8 @@ if __name__ == "__main__":
         for game in loaded["games"]
         if game.get("enabled")
     ]
-    print(
-        f"Configuração válida. Jogos ativos: {', '.join(enabled)}"
-    )
+
+    print(f"Configuração válida. Jogos ativos: {', '.join(enabled)}")
+    print("Frequência de coleta: 12 horas.")
+
+
