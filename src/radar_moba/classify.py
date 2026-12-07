@@ -198,7 +198,7 @@ LANGUAGE_MARKERS = {
 def normalize(text: str) -> str:
     text = text.lower()
     text = re.sub(
-        r"[^a-záàâãéèêíïóôõöúçñüßа-яё가-힣0-9\s#]",
+        r"[^a-záàâãéèêíïóôõöúçñüßа-яё가-힣0-9\s]",
         " ",
         text,
     )
